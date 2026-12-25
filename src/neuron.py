@@ -1,13 +1,32 @@
-## Neuron class
-# -----------
-# it's contain Forward Pass
-# it's contain Backward Pass
-# -----------
 import numpy as np
 
-
 class Neuron:
-    
+    """
+    A single neuron: weighted sum of the inputs plus a bias, then an activation.
+
+        z = X @ w + b
+        a = activation(z)
+
+    Parameters
+    ----------
+    n_inputs : int
+        Number of input features.
+    activation : str, default "sigmoid"
+        One of "sigmoid", "relu", "linear" or "tanh".
+        Any other value raises a ValueError.
+
+    Example
+    -------
+    >>> X = np.array([[1.0, 2.0], [3.0, 4.0], [5.0, 6.0]])  # 3 samples, 2 features
+    >>> neuron = Neuron(n_inputs=2, activation="tanh")
+    >>> a = neuron.forward(X)
+    >>> a.shape
+    (3, 1)
+    >>> dL_dW, dL_db, dL_dX = neuron.backward(np.ones_like(a))
+    >>> dL_dW.shape, dL_db.shape, dL_dX.shape
+    ((2, 1), (1, 1), (3, 2))
+    """
+
     def __init__(self, n_inputs, activation='sigmoid'):
         self.w = np.random.randn(n_inputs, 1) * 0.1
         self.b = np.zeros((1,1))
@@ -58,6 +77,3 @@ class Neuron:
         dL_dX = dL_dz @ self.w.T
 
         return dL_dW, dL_db, dL_dX
-
-
-
