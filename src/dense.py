@@ -47,18 +47,3 @@ class DenseLayer:
 
 
 
-# X = np.array([[1, 2], [0, 1], [2, 0], [1, 1], [3, 1]])
-# y = 3 * X[:, [0]] - 2 * X[:, [1]] + 1
-
-# layer = DenseLayer(2, 1, activation='relu')
-
-# for step in range(1000):
-#     pred = layer.forward(X)                  
-#     loss = np.mean((pred - y) ** 2)          
-#     dL_da = 2 * (pred - y) / len(X)
-#     dW, db, dX = layer.backward(dL_da)       
-#     layer.update(dW, db, learning_rate=0.1)  
-#     if step % 200 == 0:
-#         print(step, loss)
-
-# print(layer.W, layer.b)

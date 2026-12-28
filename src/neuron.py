@@ -15,16 +15,6 @@ class Neuron:
         One of "sigmoid", "relu", "linear" or "tanh".
         Any other value raises a ValueError.
 
-    Example
-    -------
-    >>> X = np.array([[1.0, 2.0], [3.0, 4.0], [5.0, 6.0]])  # 3 samples, 2 features
-    >>> neuron = Neuron(n_inputs=2, activation="tanh")
-    >>> a = neuron.forward(X)
-    >>> a.shape
-    (3, 1)
-    >>> dL_dW, dL_db, dL_dX = neuron.backward(np.ones_like(a))
-    >>> dL_dW.shape, dL_db.shape, dL_dX.shape
-    ((2, 1), (1, 1), (3, 2))
     """
 
     def __init__(self, n_inputs, activation='sigmoid'):
