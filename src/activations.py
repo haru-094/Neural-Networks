@@ -1,6 +1,4 @@
-## activations class
 import numpy as np
-
 
 class ActivationFunction:
 
