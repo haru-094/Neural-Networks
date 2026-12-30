@@ -3,7 +3,7 @@ import numpy as np
 class LossFunction:
     def __init__(self, name):
         if name not in ['MSE', 'BCE', 'CCE']:
-            raise ValueError(f"{name} is not supported using any other loss funciton [MSE, BCE, CCE].")
+            raise ValueError(f"{name} use only one of these functions [MSE, BCE, CCE].")
         self.name = name
 
         if self.name == "MSE":
